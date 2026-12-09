@@ -1,3 +1,4 @@
+import {aucklandFlood, geoMaps, regionalHazards, settledClaims} from './hazard-maps.js';
 import {additionalTopics} from './agents-sales-content.js';
 // Short visual layer; chapterIds connect to the existing detailed guide and FAQs.
 export const reviewedOn = '26 October 2026';
@@ -26,7 +27,6 @@ const links = {
   council: { label: 'MBIE · council records', url: 'https://www.building.govt.nz/getting-started/your-rights-and-obligations/homeowner-rights-and-obligations/buying-a-house/what-can-the-council-tell-you-about-the-house' },
   titles: { label: 'LINZ · land records', url: 'https://lrs.linz.govt.nz/' },
   unit: { label: 'Unit Titles Services · buying a unit', url: 'https://www.unittitles.govt.nz/buying-or-selling-a-unit-title/buying-or-selling-a-unit-title/buying-a-unit-title/' },
-  aucklandFlood: { id: 'auckland-flood', label: 'Auckland Council · Flood Viewer', url: 'https://experience.arcgis.com/experience/cbde7f2134404f4d90adce5396a0a630' },
   hazards: { label: 'Settled · natural hazards', url: 'https://www.settled.govt.nz/buying-a-home/researching-the-property/understanding-the-impact-of-natural-hazards/' },
   claims: { label: 'NHC · previous claims', url: 'https://www.naturalhazards.govt.nz/insurance-and-claims/claims/buying-or-selling-a-home-with-previous-claims/' },
   contract: { label: 'Settled · the purchase agreement', url: 'https://www.settled.govt.nz/buying-a-home/making-an-offer/understanding-the-sale-and-purchase-agreement-when-buying/' },
@@ -40,7 +40,7 @@ const links = {
   buildingAct: { label: 'Building Act · current legislation', url: 'https://www.legislation.govt.nz/act/public/2004/72/en/latest/' },
 };
 
-const card = (id, label, title, body, checks, gotcha) => ({ id, label, title, body, checks, gotcha });
+const card = (id, label, title, body, checks, gotcha, sourceIds) => ({ id, label, title, body, checks, gotcha, sourceIds });
 
 export const topics = [
   {
@@ -94,8 +94,8 @@ export const topics = [
     cards: [
       card('travel', 'Getting around', 'Try your everyday trip.', 'Walk, drive or take public transport at the time you would actually use it. Check the whole trip, not just a map.', ['Travel at your usual time', 'Check door to door', 'Try a backup route'], 'A quiet Sunday visit can hide a difficult weekday commute.'),
       card('times', 'Day & night', 'Come back at another time.', 'Notice sun, traffic, noise and activity around the home. Think about the season as well as the time of day.', ['Visit morning and evening', 'Notice nearby noise', 'Check likely winter sunlight'], 'A bright open home does not show you every season.'),
-      card('local', 'Local checks', 'Look beyond the boundary.', 'Ask about nearby development, local services and land hazards. Use council information and your own checks alongside the agent’s description.', ['Check planning information', 'Look up hazard information', 'Confirm the services you need'], 'A view or empty neighbouring section may change.'),
-    ], sourceLinks: [links.neighbourhood, links.hazards], bridge: 'Next, match the home and ownership type to your needs.',
+      card('local', 'Local checks', 'Look beyond the boundary.', 'Before a viewing, look up the address in Auckland’s Flood Viewer or your local council’s hazard map. Check the house, driveway and road. In GeoMaps, open Environment → Catchments and Hydrology → Overland Flow Paths.', ['Ask if water has crossed the driveway or reached the garage', 'Check nearby development and planning', 'Confirm the local services you need'], 'A view or empty neighbouring section may change.', [aucklandFlood.id, geoMaps.id, regionalHazards.id]),
+    ], sourceLinks: [aucklandFlood, geoMaps, regionalHazards, links.neighbourhood, links.hazards], bridge: 'Next, match the home and ownership type to your needs.',
   },
   {
     id: 'homes', stage: 'find', label: 'Home & ownership types', headline: 'What would\nyou actually own?',
@@ -137,10 +137,10 @@ export const topics = [
     id: 'insurance', stage: 'find', label: 'Hazards & insurance', headline: 'Check the risk.\nConfirm the cover.',
     intro: 'Ask about the specific address before you commit, not after you have bought it.', image: 'inspection', chapterIds: ['inspect', 'search'],
     cards: [
-      card('hazards', 'The land', 'What could affect this site?', 'Look into flooding, slips, coastal and earthquake hazards. In Auckland, start by entering the address in the council’s Flood Viewer. Elsewhere, check your local council’s hazard maps and records.', ['Read hazard information', 'Ask about past damage', 'Seek specialist advice where needed'], 'An address with no mapped flooding can still flood. Check the LIM and ask about past flooding.'),
+      card('hazards', 'The land', 'What could affect this site?', 'An overland flow path shows where rainwater is likely to run downhill. Water can spread beyond the line. In Auckland’s Flood Viewer, check the flood plains and places where water may pool around the home.', ['Check local maps for slips, coastal and earthquake hazards too', 'Ask about past damage', 'Seek specialist advice where needed'], 'An address with no mapped flooding can still flood. Check the LIM and ask about past flooding.', [aucklandFlood.id, geoMaps.id, regionalHazards.id, settledClaims.id]),
       card('cover', 'The policy', 'Can you insure this home?', 'Ask an insurer about cover, exclusions, excesses and rebuild estimates. Confirm any lender requirements before committing unconditionally or bidding.', ['Request an address-specific quote', 'Check exclusions and excesses', 'Confirm lender requirements'], 'The seller’s insurance is not proof that you can get the same cover.'),
-      card('claims', 'Previous claims', 'Follow the claim and the repair.', 'Ask about previous NHC/EQC claims and repairs. Have your lawyer review unresolved matters and any transfer of claims.', ['Request claim information', 'Check repair evidence', 'Ask your lawyer about transfer'], 'A settled claim does not prove all repairs were completed.'),
-    ], sourceLinks: [links.aucklandFlood, links.hazards, links.claims, links.approval], bridge: 'With checks underway, understand how this particular sale works.',
+      card('claims', 'Previous claims', 'Follow the claim and the repair.', 'Search the address on the NHC claims map for settled natural hazard claims. Ask the seller what was damaged and for evidence of repairs. Have your lawyer check any unresolved claims and whether they can transfer to you.', ['Request claim information', 'Check repair evidence', 'Ask your lawyer about transfer'], 'A settled claim does not prove all repairs were completed.', [settledClaims.id]),
+    ], sourceLinks: [aucklandFlood, geoMaps, regionalHazards, settledClaims, links.hazards, links.claims, links.approval], bridge: 'With checks underway, understand how this particular sale works.',
   },
   {
     id: 'offer', stage: 'buy', label: 'Offers & contracts', headline: 'Before you sign.\nBefore you bid.',

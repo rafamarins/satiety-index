@@ -776,6 +776,30 @@
       "title": "Ofertas escritas competidoras",
       "description": "Cómo funciona un proceso de ofertas múltiples y por qué no se garantiza otra oportunidad.",
       "url": "https://www.settled.govt.nz/buying-a-home/making-an-offer/understanding-a-multi-offer-process/"
+    },
+    {
+      "category": "RIESGOS Y SEGURO",
+      "title": "Ayuntamiento de Auckland · mapa de inundaciones",
+      "description": "Introduce una dirección de Auckland para ver las llanuras inundables, las zonas donde puede acumularse agua y las rutas de escorrentía superficial.",
+      "url": "https://experience.arcgis.com/experience/cbde7f2134404f4d90adce5396a0a630"
+    },
+    {
+      "category": "RIESGOS Y SEGURO",
+      "title": "Ayuntamiento de Auckland · GeoMaps",
+      "description": "Para ver las capas de inundación de Auckland, abre Environment → Catchments and Hydrology.",
+      "url": "https://geomapspublic.aucklandcouncil.govt.nz/viewer/index.html"
+    },
+    {
+      "category": "RIESGOS Y SEGURO",
+      "title": "Encuentra los mapas de riesgos naturales de tu ayuntamiento",
+      "description": "Elige tu región para encontrar los mapas de riesgos naturales de las autoridades locales.",
+      "url": "https://www.naturalhazardsportal.govt.nz/natural-hazard-risk/natural-hazards-in-your-area/"
+    },
+    {
+      "category": "RIESGOS Y SEGURO",
+      "title": "NHC · buscar reclamaciones resueltas",
+      "description": "Busca por dirección las reclamaciones resueltas por daños causados por fenómenos naturales. Las reclamaciones pendientes no aparecen en el mapa.",
+      "url": "https://www.naturalhazardsportal.govt.nz/map/"
     }
   ],
   "sourceLabels": {
@@ -816,6 +840,9 @@
     "Settled · estates and trusts": "Settled · herencias y trusts",
     "REA · conjunctional agreements": "REA · acuerdos entre agencias",
     "Settled · buying from a private seller": "Settled · comprar directamente al propietario",
-    "Auckland Council · Flood Viewer": "Ayuntamiento de Auckland · mapa de inundaciones"
+    "Auckland Council · Flood Viewer": "Ayuntamiento de Auckland · mapa de inundaciones",
+    "Auckland Council · GeoMaps": "Ayuntamiento de Auckland · GeoMaps",
+    "Find your local council’s hazard maps": "Encuentra los mapas de riesgos naturales de tu ayuntamiento",
+    "NHC · search settled claims": "NHC · buscar reclamaciones resueltas"
   }
 }

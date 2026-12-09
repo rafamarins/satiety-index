@@ -128,6 +128,11 @@ Existing detailed guidance was reviewed on 25 October 2026, with subsequent addi
 - The distinction between conjunctional agents and a buyer’s own agent follows the [REA glossary](https://www.rea.govt.nz/glossary/) and [REA buyer’s-agent guidance](https://www.rea.govt.nz/real-estate-professionals/industry-guidance-and-information/buyers-agent-information/).
 - The [Auckland Council Flood Viewer](https://experience.arcgis.com/experience/cbde7f2134404f4d90adce5396a0a630) is an address lookup. [The council’s flood-map guidance](https://ourauckland.aucklandcouncil.govt.nz/news/2026/03/understanding-auckland-s-regional-flood-maps/) explains why the absence of a mapped hazard does not rule out flooding.
 
+### Address checks reviewed 9 December 2026
+
+- Auckland Council’s [GeoMaps](https://geomapspublic.aucklandcouncil.govt.nz/viewer/index.html) includes the Overland Flow Paths layer under Environment → Catchments and Hydrology. The [council’s guide to finding the layer](https://www.aucklanddesignmanual.co.nz/content/dam/adm/adm-website/aup-hub/unitary-plan-practice-and-guidance-notes/RC_3.2.18_E36_Overland_Flow_Paths.pdf#page=4) illustrates the route.
+- The Natural Hazards Portal lists [regional and local council hazard maps](https://www.naturalhazardsportal.govt.nz/natural-hazard-risk/natural-hazards-in-your-area/). Its [claims map](https://www.naturalhazardsportal.govt.nz/map/) shows settled claims. Buyers can ask the seller for evidence of repairs and request further claim information. [NHC guidance for buyers](https://www.naturalhazards.govt.nz/insurance-and-claims/claims/buying-or-selling-a-home-with-previous-claims/)
+
 ## Official resource library
 
 - [First-home support](https://www.govt.nz/browse/housing-and-property/buying-or-selling-a-home/buying-your-first-home/) — Check KiwiSaver withdrawal and First Home Loan routes. Confirm eligibility before counting on the money.

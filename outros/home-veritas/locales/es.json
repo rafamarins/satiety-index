@@ -268,11 +268,11 @@
         "local": {
           "label": "Revisiones locales",
           "title": "Mira más allá de la parcela.",
-          "body": "Pregunta por desarrollos cercanos, servicios locales y riesgos del terreno. Usa información municipal y tus propias comprobaciones junto con la descripción del agente.",
+          "body": "Antes de visitar la vivienda, busca la dirección en Flood Viewer de Auckland o en el mapa de riesgos naturales de tu ayuntamiento. Localiza la casa, la entrada de vehículos y la calle. En GeoMaps, abre Environment → Catchments and Hydrology → Overland Flow Paths.",
           "checks": [
-            "Consulta la información urbanística",
-            "Busca información sobre riesgos naturales",
-            "Confirma los servicios que necesitas"
+            "Pregunta si el agua ha cruzado alguna vez la entrada de vehículos o ha llegado al garaje",
+            "Consulta los proyectos cercanos y los planes urbanísticos",
+            "Comprueba que la zona tenga los servicios que necesitas"
           ],
           "gotcha": "La vista o la parcela vacía de al lado pueden cambiar."
         }
@@ -451,9 +451,9 @@
         "hazards": {
           "label": "El terreno",
           "title": "¿Qué podría afectar a este lugar?",
-          "body": "Investiga inundaciones, deslizamientos, riesgos costeros y terremotos. En Auckland, empieza por buscar la dirección en el Flood Viewer del ayuntamiento. En otras zonas, consulta los mapas de riesgos y registros de tu ayuntamiento.",
+          "body": "Una línea de escorrentía superficial indica por dónde es probable que baje el agua de lluvia. El agua puede extenderse más allá de la línea. En Flood Viewer de Auckland, busca las llanuras inundables y los lugares donde pueda acumularse agua cerca de la casa.",
           "checks": [
-            "Lee la información sobre riesgos naturales",
+            "Consulta también los mapas locales de deslizamientos, riesgos costeros y terremotos",
             "Pregunta por daños anteriores",
             "Busca asesoramiento especializado si hace falta"
           ],
@@ -473,7 +473,7 @@
         "claims": {
           "label": "Siniestros anteriores",
           "title": "Sigue el siniestro y la reparación.",
-          "body": "Pregunta por reclamaciones anteriores ante NHC/EQC y las reparaciones. Pide a tu abogado que revise asuntos pendientes y cualquier cesión de derechos de reclamación.",
+          "body": "Busca la dirección en el mapa de la NHC para ver las reclamaciones ya resueltas por daños causados por fenómenos naturales. Pregunta al vendedor qué daños hubo y pídele documentación de las reparaciones. Pide a tu abogado que revise las reclamaciones pendientes y compruebe si se te pueden transferir.",
           "checks": [
             "Solicita información de las reclamaciones",
             "Comprueba las pruebas de reparación",
@@ -780,6 +780,9 @@
     "Settled · estates and trusts": "Settled · herencias y trusts",
     "REA · conjunctional agreements": "REA · acuerdos entre agencias",
     "Settled · buying from a private seller": "Settled · comprar directamente al propietario",
-    "Auckland Council · Flood Viewer": "Ayuntamiento de Auckland · mapa de inundaciones"
+    "Auckland Council · Flood Viewer": "Ayuntamiento de Auckland · mapa de inundaciones",
+    "Auckland Council · GeoMaps": "Ayuntamiento de Auckland · GeoMaps",
+    "Find your local council’s hazard maps": "Encuentra los mapas de riesgos naturales de tu ayuntamiento",
+    "NHC · search settled claims": "NHC · buscar reclamaciones resueltas"
   }
 }

@@ -47,9 +47,9 @@ function topicTile(t) {
   return `<a class="topic-block" href="${routeFor(t)}"><img src="${artPath(t.image)}" ${artSources(t.image,'(max-width:740px) 92px, (max-width:1050px) 100px, 260px')} width="1200" height="800" alt="" loading="lazy"><div><h2>${escape(t.label)}</h2><p>${escape(t.intro)}</p><span class="topic-preview">${t.cards.map(c=>escape(c.label)).join(' · ')}</span></div><span class="block-arrow" aria-hidden="true">${icon('arrow-up-right')}</span></a>`;
 }
 function cardActions(t,c){
-  if(keyFor(t,c)==='insurance/hazards'){
-    const viewer=t.sourceLinks.find(l=>l.id==='auckland-flood');
-    return viewer?'<div class="card-links">'+sourceLink(viewer.label,viewer.url)+'</div>':'';
+  if(c.sourceIds){
+    const links=t.sourceLinks.filter(link=>c.sourceIds.includes(link.id));
+    return '<div class="card-links">'+links.map(link=>sourceLink(link.label,link.url)).join('')+'</div>';
   }
   if(keyFor(t,c)!=='sales/private')return '';
   return `<div class="card-links"><a class="source-link" href="#/insurance/hazards">${escape(tr('Check hazards and insurance'))} ${icon('arrow-right')}</a><a class="source-link" href="#/offer">${escape(tr('Check the agreement and conditions'))} ${icon('arrow-right')}</a></div><section class="owner-message"><h3>${escape(tr('A message you can send the owner'))}</h3><p>${escape(c.message)}</p><button class="text-button" type="button" data-copy-owner-message>${escape(tr('Copy message'))}</button></section>`;

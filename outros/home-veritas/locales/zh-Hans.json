@@ -268,11 +268,11 @@
         "local": {
           "label": "周边核查",
           "title": "别只看地界以内。",
-          "body": "询问附近开发项目、本地服务和土地灾害风险。结合市政信息、自行核查和中介介绍来判断。",
+          "body": "看房前，在奥克兰的 Flood Viewer 或当地议会的自然灾害地图上搜索地址。看看房屋、车道和街道的位置。在 GeoMaps 中，依次打开 Environment → Catchments and Hydrology → Overland Flow Paths。",
           "checks": [
-            "查询规划信息",
-            "查询灾害风险信息",
-            "确认所需的服务"
+            "询问积水是否曾漫过车道或流到车库",
+            "查看附近的开发项目和规划",
+            "确认附近有所需的生活服务"
           ],
           "gotcha": "窗外景观或隔壁空地，今后可能会变。"
         }
@@ -451,9 +451,9 @@
         "hazards": {
           "label": "土地",
           "title": "这个地块可能面临什么？",
-          "body": "了解洪水、滑坡、沿海灾害和地震风险。在奥克兰，可以先在市议会的洪水地图中查询地址。其他地区可查当地议会的灾害地图和记录。",
+          "body": "地表径流路径标出雨水可能沿地势向下流动的路线。实际水流可能超出图中线条的范围。在奥克兰的 Flood Viewer 上，查看房屋附近的洪泛区和可能积水的地方。",
           "checks": [
-            "阅读灾害风险资料",
+            "也要查看当地的滑坡、海岸灾害和地震风险地图",
             "询问以往损坏情况",
             "需要时咨询专家"
           ],
@@ -473,7 +473,7 @@
         "claims": {
           "label": "以往索赔",
           "title": "查清索赔，也查清维修。",
-          "body": "询问以往 自然灾害委员会（NHC，原 EQC） 索赔及维修情况。请律师审阅未解决事项以及任何索赔权利转让。",
+          "body": "在 NHC 理赔地图上搜索地址，查看已结案的自然灾害理赔记录。询问卖方哪些地方受损，并索取维修凭证。请律师核查尚未结案的理赔，以及相关权利能否转让给你。",
           "checks": [
             "索取索赔资料",
             "核查维修证据",
@@ -780,6 +780,9 @@
     "Settled · estates and trusts": "Settled · 遗产与信托",
     "REA · conjunctional agreements": "REA · 中介合作协议",
     "Settled · buying from a private seller": "Settled · 直接向房主买房",
-    "Auckland Council · Flood Viewer": "奥克兰市议会 · 洪水地图"
+    "Auckland Council · Flood Viewer": "奥克兰市议会 · 洪水地图",
+    "Auckland Council · GeoMaps": "奥克兰议会 · GeoMaps",
+    "Find your local council’s hazard maps": "查找当地议会的自然灾害地图",
+    "NHC · search settled claims": "NHC · 查询已结案的理赔记录"
   }
 }

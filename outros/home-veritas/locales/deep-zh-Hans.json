@@ -776,6 +776,30 @@
       "title": "相互竞争的书面报价",
       "description": "多报价流程如何运作，以及为何不保证还有下一次机会。",
       "url": "https://www.settled.govt.nz/buying-a-home/making-an-offer/understanding-a-multi-offer-process/"
+    },
+    {
+      "category": "灾害与保险",
+      "title": "奥克兰市议会 · 洪水地图",
+      "description": "输入奥克兰的地址，查看洪泛区、易积水区域和地表径流路径。",
+      "url": "https://experience.arcgis.com/experience/cbde7f2134404f4d90adce5396a0a630"
+    },
+    {
+      "category": "灾害与保险",
+      "title": "奥克兰议会 · GeoMaps",
+      "description": "打开 Environment → Catchments and Hydrology，查看奥克兰的洪水图层。",
+      "url": "https://geomapspublic.aucklandcouncil.govt.nz/viewer/index.html"
+    },
+    {
+      "category": "灾害与保险",
+      "title": "查找当地议会的自然灾害地图",
+      "description": "选择所在地区，查找当地议会的自然灾害地图。",
+      "url": "https://www.naturalhazardsportal.govt.nz/natural-hazard-risk/natural-hazards-in-your-area/"
+    },
+    {
+      "category": "灾害与保险",
+      "title": "NHC · 查询已结案的理赔记录",
+      "description": "按地址查询已结案的自然灾害理赔记录。地图上不会显示尚未结案的理赔。",
+      "url": "https://www.naturalhazardsportal.govt.nz/map/"
     }
   ],
   "sourceLabels": {
@@ -816,6 +840,9 @@
     "Settled · estates and trusts": "Settled · 遗产与信托",
     "REA · conjunctional agreements": "REA · 中介合作协议",
     "Settled · buying from a private seller": "Settled · 直接向房主买房",
-    "Auckland Council · Flood Viewer": "奥克兰市议会 · 洪水地图"
+    "Auckland Council · Flood Viewer": "奥克兰市议会 · 洪水地图",
+    "Auckland Council · GeoMaps": "奥克兰议会 · GeoMaps",
+    "Find your local council’s hazard maps": "查找当地议会的自然灾害地图",
+    "NHC · search settled claims": "NHC · 查询已结案的理赔记录"
   }
 }

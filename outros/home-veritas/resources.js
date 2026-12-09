@@ -1,3 +1,4 @@
+import {aucklandFlood, geoMaps, regionalHazards, settledClaims} from './hazard-maps.js';
 import {additionalResources} from './agents-sales-reference.js';
 export const resources = [
  {category:'BEFORE YOU START',title:'First-home support',description:'Check whether you can use KiwiSaver or a First Home Loan. Confirm eligibility before counting on the money.',url:'https://www.govt.nz/browse/housing-and-property/buying-or-selling-a-home/buying-your-first-home/'},
@@ -18,3 +19,12 @@ export const resources = [
 ];
 
 resources.push(...additionalResources);
+
+resources.push(...[
+  [aucklandFlood, 'Enter an Auckland address to see flood plains, flood-prone areas and overland flow paths.'],
+  [geoMaps, 'Explore Auckland’s flood layers under Environment → Catchments and Hydrology.'],
+  [regionalHazards, 'Choose your region to find council hazard maps.'],
+  [settledClaims, 'Look up settled natural hazard claims by address. Open claims do not appear on the map.'],
+].map(([link, description]) => ({
+  category: 'HAZARDS & INSURANCE', title: link.label, url: link.url, description,
+})));

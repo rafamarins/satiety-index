@@ -776,6 +776,30 @@
       "title": "एक से अधिक लिखित प्रस्ताव",
       "description": "Multi-offer प्रक्रिया कैसे चलती है और दूसरा मौका निश्चित क्यों नहीं है।",
       "url": "https://www.settled.govt.nz/buying-a-home/making-an-offer/understanding-a-multi-offer-process/"
+    },
+    {
+      "category": "खतरे और बीमा",
+      "title": "Auckland Council · Flood Viewer बाढ़ मानचित्र",
+      "description": "ऑकलैंड का पता डालकर बाढ़ के मैदान, बाढ़ की आशंका वाले इलाके और ज़मीन पर बारिश के पानी के बहने के रास्ते देखें।",
+      "url": "https://experience.arcgis.com/experience/cbde7f2134404f4d90adce5396a0a630"
+    },
+    {
+      "category": "खतरे और बीमा",
+      "title": "ऑकलैंड काउंसिल · GeoMaps",
+      "description": "ऑकलैंड में बाढ़ से जुड़ी नक्शे की परतें देखने के लिए Environment → Catchments and Hydrology खोलें।",
+      "url": "https://geomapspublic.aucklandcouncil.govt.nz/viewer/index.html"
+    },
+    {
+      "category": "खतरे और बीमा",
+      "title": "अपनी स्थानीय काउंसिल के प्राकृतिक ख़तरों के नक्शे खोजें",
+      "description": "काउंसिल के प्राकृतिक ख़तरों के नक्शे खोजने के लिए अपना क्षेत्र चुनें।",
+      "url": "https://www.naturalhazardsportal.govt.nz/natural-hazard-risk/natural-hazards-in-your-area/"
+    },
+    {
+      "category": "खतरे और बीमा",
+      "title": "NHC · निपटाए गए दावे खोजें",
+      "description": "पते से खोजकर प्राकृतिक आपदाओं से जुड़े निपटाए गए दावे देखें। लंबित दावे नक्शे पर नहीं दिखते।",
+      "url": "https://www.naturalhazardsportal.govt.nz/map/"
     }
   ],
   "sourceLabels": {
@@ -816,6 +840,9 @@
     "Settled · estates and trusts": "Settled · एस्टेट और ट्रस्ट",
     "REA · conjunctional agreements": "REA · एजेंसियों के संयुक्त बिक्री समझौते",
     "Settled · buying from a private seller": "Settled · निजी विक्रेता से खरीद",
-    "Auckland Council · Flood Viewer": "Auckland Council · Flood Viewer बाढ़ मानचित्र"
+    "Auckland Council · Flood Viewer": "Auckland Council · Flood Viewer बाढ़ मानचित्र",
+    "Auckland Council · GeoMaps": "ऑकलैंड काउंसिल · GeoMaps",
+    "Find your local council’s hazard maps": "अपनी स्थानीय काउंसिल के प्राकृतिक ख़तरों के नक्शे खोजें",
+    "NHC · search settled claims": "NHC · निपटाए गए दावे खोजें"
   }
 }
