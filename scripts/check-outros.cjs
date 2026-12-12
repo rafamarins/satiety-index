@@ -113,7 +113,12 @@ async function main() {
       await page.locator(".project-link").nth(1).getAttribute("href"),
       "https://nzvotes.nz/",
     );
-    assert.equal(await page.locator(".project-link").nth(2).evaluate(a => a.href), new URL("home-veritas/", base).href);
+    // The guide has a separate Worker. Check every directory entry point locally.
+    const guideLinks = page.locator(".project").nth(2).locator("a");
+    assert.equal(await guideLinks.count(), 3);
+    for (const link of await guideLinks.all()) {
+      assert.equal(await link.evaluate((a) => a.href), new URL("home-veritas/", base).href);
+    }
     for (const link of await page.locator('a[href="https://nzvotes.nz/"]').all()) {
       assert.equal(await link.getAttribute("target"), "_blank");
       assert.match(await link.getAttribute("rel"), /noopener/);
@@ -124,11 +129,6 @@ async function main() {
     await popup.waitForURL("https://nzvotes.nz/**");
     assert.equal(await popup.evaluate(() => window.opener === null), true);
     await popup.close();
-    await page.locator(".project-link").nth(2).click();
-    await page.waitForURL(new URL("home-veritas/", base).href);
-    await page.locator(".interest-grid").waitFor();
-    assert.match(await page.title(), /Home Veritas/);
-    await page.goto(base, { waitUntil: "networkidle" });
     await page.locator(".project-link").first().click();
     await page.waitForURL(new URL("satiety-index/", base).href);
     assert.equal(
