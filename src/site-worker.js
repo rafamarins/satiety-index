@@ -1,3 +1,5 @@
+import { propertyRequest } from "./auckland.js";
+
 const guidePath = "/outros/home-veritas/";
 const chatPath = guidePath + "ask";
 
@@ -12,6 +14,7 @@ function returnToGuide(url) {
 export default {
   async fetch(request, env) {
     const url = new URL(request.url);
+    if (url.pathname === guidePath + "property") return propertyRequest(request);
     if (url.pathname === chatPath || url.pathname === chatPath + "/index.html") {
       url.pathname = chatPath + "/";
       return Response.redirect(url.href, 308);

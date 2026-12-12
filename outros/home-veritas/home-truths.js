@@ -1,3 +1,5 @@
+import { askOpener } from './property-handoff.js';
+import { checkerTitle } from './property-title.js';
 import { answerBlocks } from './home-truths-answer-layout.js';
 import { topics as englishTopics } from './home-truths-content.js';
 import { areas as englishAreas, topicRoute, areaRoute, resolveRoute } from './home-truths-navigation.js';
@@ -76,7 +78,13 @@ function commonQuestions(t,reference,copy,pending=false){
 function topicSources(t,copy){
   return `<section class="topic-evidence"><h2>${escape(copy.shared.sourceTitle)}</h2>${linkList(t.sourceLinks)}<a class="back-to-steps" href="#/start">${escape(copy.shared.backToSteps)} ${icon('arrow-right')}</a></section>`;
 }
+function checkerLink(){
+  return `<a href="#/auckland" class="checker-link">${escape(checkerTitle[language])} ${icon('arrow-right')}</a>`;
+}
+let unmountChecker;
 async function render(initial=false) {
+  unmountChecker?.();
+  unmountChecker=undefined;
   const version=++renderVersion;
   const route=resolveRoute(location.hash);
   const referenceRequest=route.kind==='topic'?loadDetails().catch(()=>null):null;
@@ -97,7 +105,17 @@ async function render(initial=false) {
   if(route.kind==='home'){
     document.title=`Home Veritas — ${tr('Your helper guide to buying a home')}`;
     $('breadcrumbs').hidden=true;
-    $('main').innerHTML=`<section class="browse-heading"><div><span class="eyebrow">${escape(tr('BUYING A HOME IN NEW ZEALAND'))}</span><h1 id="topic-title" tabindex="-1">${escape(tr('What’s on your mind?'))}</h1></div></section>${beginnerHome(beginner)}<h2 id="browse-topics" tabindex="-1" class="browse-section-title">${escape(beginner.browseLabel)}</h2><section class="interest-grid" aria-label="${escape(tr('Choose an interest area'))}">${areas.map(areaTile).join('')}</section>`;
+    $('main').innerHTML=`<section class="browse-heading"><div><span class="eyebrow">${escape(tr('BUYING A HOME IN NEW ZEALAND'))}</span><h1 id="topic-title" tabindex="-1">${escape(tr('What’s on your mind?'))}</h1></div></section>${beginnerHome(beginner)}<div class="checker-discovery"><h2 id="browse-topics" tabindex="-1" class="browse-section-title">${escape(beginner.browseLabel)}</h2>${checkerLink()}</div><section class="interest-grid" aria-label="${escape(tr('Choose an interest area'))}">${areas.map(areaTile).join('')}</section>`;
+  }else if(route.kind==='auckland'){
+    const title=checkerTitle[language];
+    document.title=`${title} — Home Veritas`;
+    crumb+=`<span aria-hidden="true">/</span><span aria-current="page">${escape(title)}</span>`;
+    $('breadcrumbs').hidden=false;
+    $('main').innerHTML=`<h1 id="topic-title" tabindex="-1">${escape(title)}</h1><p>${escape(tr('Opening the guide…'))}</p>`;
+    const checker=await import('./property-checker.js').catch(()=>null);
+    if(version!==renderVersion)return;
+    if(checker)unmountChecker=checker.mount($('main'),{language,openAsk,escape,sourceLink,artSources});
+    else $('main').lastElementChild.textContent=tr('Detailed answers could not load. Topic navigation is still available.');
   }else if(route.kind==='start'){
     document.title=`${beginner.startLabel} — Home Veritas`;
     crumb+=`<span aria-hidden="true">/</span><span aria-current="page">${escape(beginner.startLabel)}</span>`;
@@ -108,7 +126,7 @@ async function render(initial=false) {
     document.title=`${a.label} — Home Veritas`;
     crumb+=`<span aria-hidden="true">/</span><span aria-current="page">${escape(a.label)}</span>`;
     $('breadcrumbs').hidden=false;
-    $('main').innerHTML=`<section class="area-heading"><div><span class="eyebrow">${escape(a.label)}</span><h1 id="topic-title" tabindex="-1">${escape(a.title)}</h1><p>${escape(a.description)}</p></div><img src="${artPath(a.image)}" ${artSources(a.image,'300px')} width="1200" height="800" alt=""></section><section class="topic-block-grid count-${a.topics.length}" aria-label="${escape(a.label)}">${a.topics.map(id=>topicTile(topics.find(t=>t.id===id))).join('')}</section><a class="back-area" href="#/">${icon('arrow-left')} ${escape(tr('Explore another area'))}</a>`;
+    $('main').innerHTML=`<section class="area-heading"><div><span class="eyebrow">${escape(a.label)}</span><h1 id="topic-title" tabindex="-1">${escape(a.title)}</h1><p>${escape(a.description)}</p></div><img src="${artPath(a.image)}" ${artSources(a.image,'300px')} width="1200" height="800" alt=""></section>${a.id==='checks'?checkerLink():''}<section class="topic-block-grid count-${a.topics.length}" aria-label="${escape(a.label)}">${a.topics.map(id=>topicTile(topics.find(t=>t.id===id))).join('')}</section><a class="back-area" href="#/">${icon('arrow-left')} ${escape(tr('Explore another area'))}</a>`;
   }else{
     topic=route.topic;card=route.card||topic.cards[0];
     const a=route.area;
@@ -246,18 +264,9 @@ $('drawer').addEventListener('keydown',event=>{if(event.key==='Escape'){event.pr
 $('links-button').addEventListener('click',openLinks);$('about-button').addEventListener('click',openAbout);
 
 const askDialog=$('ask-dialog'), askLauncher=$('ask-launcher'), askFrame=$('ask-frame');
-askLauncher.addEventListener('click',()=>{
-  askLauncher.focus({preventScroll:true});
-  if(!askFrame.hasAttribute('src'))askFrame.src='./ask/?embed=1';
-  askDialog.showModal();
-  askLauncher.setAttribute('aria-expanded','true');
-});
+const openAsk=askOpener(askFrame,askDialog,askLauncher);
+askLauncher.addEventListener('click',()=>openAsk(askLauncher));
 $('ask-close').addEventListener('click',()=>askDialog.close());
-askDialog.addEventListener('close',()=>{
-  askFrame.contentWindow?.postMessage({type:'veritas:pause'},location.origin);
-  askLauncher.setAttribute('aria-expanded','false');
-  askLauncher.focus({preventScroll:true});
-});
 window.addEventListener('message',event=>{
   if(event.source===askFrame.contentWindow && event.origin===location.origin && event.data?.type==='veritas:close' && askDialog.open)askDialog.close();
 });
