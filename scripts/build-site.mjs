@@ -1,9 +1,6 @@
 import { cp, mkdir, readFile, rm, writeFile } from "node:fs/promises";
 import { createHash } from "node:crypto";
 import { basename, extname } from "node:path";
-import { fileURLToPath } from "node:url";
-import { execFile } from "node:child_process";
-import { promisify } from "node:util";
 import { build, transform } from "esbuild";
 import sharp from "sharp";
 import { FOODS } from "../foods.js";
@@ -16,12 +13,6 @@ const hash = (bytes) =>
   createHash("sha256").update(bytes).digest("hex").slice(0, 12);
 const replacements = new Map();
 const illustrations = {};
-const homeVeritas = new URL("outros/home-veritas/", project);
-
-// Build from the sibling project's source; publish only its explicit dist package.
-await promisify(execFile)(process.execPath, ["build-home-truths.js"], {
-  cwd: fileURLToPath(homeVeritas),
-});
 
 async function hashedAsset(relative, bytes, root = output) {
   const extension = extname(relative);
@@ -116,6 +107,13 @@ for (const isParent of [false, true]) {
     html = html.replaceAll(assetPath(from), assetPath(to));
     css = css.replaceAll(assetPath(from), assetPath(to));
   }
+  if (isParent) {
+    for (const width of [320, 480, 640, 960, 1200]) {
+      const file = width === 1200 ? "assets/decide.webp" : `assets/decide-${width}w.webp`;
+      const bytes = await readFile(new URL(`outros/${file}`, project));
+      html = html.replaceAll(`./${file}`, await hashedAsset(file, bytes, parent));
+    }
+  }
   const styles = (
     await transform(css, { loader: "css", minify: true, target: "es2022" })
   ).code;
@@ -142,7 +140,6 @@ for (const isParent of [false, true]) {
   );
   await writeFile(new URL("index.html", root), html);
 }
-await cp(new URL("dist/", homeVeritas), new URL("outros/home-veritas/", distribution), { recursive: true });
 console.log(
-  `Built Outros, Satiety Index and Home Veritas; ${FOODS.length * 3} responsive food illustrations and project assets.`,
+  `Built Outros and Satiety Index with ${FOODS.length * 3} responsive food illustrations and project assets.`,
 );

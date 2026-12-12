@@ -14,22 +14,10 @@ const staticFiles = new Set([
     (file) => `outros/satiety-index/assets/fonts/${file}`,
   ),
 ]);
-const homePrefix = "outros/home-veritas/";
-const homeOutput = new URL("../outros/home-veritas/dist/", import.meta.url);
-const homeFiles = (await readdir(homeOutput, { recursive: true }))
-  .filter(file => !file.endsWith("/"));
-const homeStatic = new Set([
-  "index.html", "home-truths.css", "home-truths-examples.css", "home-truths.bundle.js", "SOURCES.md",
-  "assets/social/home-veritas-v1.jpg", "assets/social/home-veritas-v2.jpg", "assets/favicon.svg", "assets/fonts/anton.woff2", "assets/fonts/dm-sans.woff2",
-  "assets/fonts/Anton-OFL.txt", "assets/fonts/DM-Sans-OFL.txt",
-]);
-for (const file of homeFiles) {
-  if (!(await stat(new URL(file, homeOutput))).isFile()) continue;
-  assert.ok(homeStatic.has(file) || /^assets\/home-truths\/[a-z0-9-]+\.webp$/.test(file) || /^assets\/js\/home-truths-[A-Za-z0-9_-]+\.js$/.test(file), `Unexpected Home Veritas public file: ${file}`);
-  staticFiles.add(homePrefix + file);
-}
 const hashed = [
   "outros/assets/app.js",
+  "outros/assets/decide.webp",
+  ...[320, 480, 640, 960].map((width) => `outros/assets/decide-${width}w.webp`),
   "outros/satiety-index/assets/app.js",
   "outros/satiety-index/assets/favicon.svg",
   ...["dm-sans", "instrument-serif", "instrument-serif-italic"].map(
@@ -50,13 +38,6 @@ for (const file of await readdir(output, { recursive: true })) {
   files.push(file);
   assert.ok(info.size > 0, `Empty asset: ${file}`);
   assert.ok(info.size < 25 * 1024 * 1024, `Oversized asset: ${file}`);
-  if (file.startsWith(homePrefix)) {
-    assert.ok(staticFiles.has(file), `Unexpected Home Veritas asset: ${file}`);
-    if (file.endsWith(".js")) assert.ok(gzipSync(await readFile(new URL(file, output))).length < 40 * 1024, `Home Veritas script budget exceeded: ${file}`);
-    if (file.endsWith(".webp")) assert.ok(info.size < 400 * 1024, `Home Veritas image budget exceeded: ${file}`);
-    if (file.endsWith(".css")) assert.ok(gzipSync(await readFile(new URL(file, output))).length < 12 * 1024, `Home Veritas stylesheet budget exceeded: ${file}`);
-    continue;
-  }
   if (staticFiles.has(file)) continue;
   const unversioned = file.replace(/-[a-f0-9]{12}(\.[^.]+)$/, "$1");
   assert.ok(hashed.includes(unversioned), `Unexpected public asset: ${file}`);
@@ -73,13 +54,12 @@ for (const file of await readdir(output, { recursive: true })) {
         (file.startsWith("outros/satiety-index/") ? 10 : 8) * 1024,
       `JavaScript budget exceeded: ${file}`,
     );
-  if (file.endsWith(".webp"))
-    assert.ok(
-      info.size <
-        (file.includes("-1280-") ? 220 : file.includes("-768-") ? 105 : 85) *
-          1024,
-      `Image budget exceeded: ${file}`,
-    );
+  if (file.endsWith(".webp")) {
+    const limitKiB = file.startsWith("outros/assets/")
+      ? 250
+      : file.includes("-1280-") ? 220 : file.includes("-768-") ? 105 : 85;
+    assert.ok(info.size < limitKiB * 1024, `Image budget exceeded: ${file}`);
+  }
   seen.add(unversioned);
 }
 assert.deepEqual(
@@ -97,9 +77,16 @@ for (const file of ["outros/index.html", "outros/satiety-index/index.html"]) {
     gzipSync(html).length < (file.includes("satiety-index") ? 12 : 10) * 1024,
     `HTML/CSS budget exceeded: ${file}`,
   );
+  if (file === "outros/index.html") {
+    assert.match(html, /href="\.\/home-veritas\/"/);
+    assert.doesNotMatch(html, /home-veritas\/assets\//);
+    for (const image of files.filter((name) => name.startsWith("outros/assets/decide"))) {
+      assert.ok(html.includes(image.replace("outros/", "./")), `Missing project image: ${image}`);
+    }
+  }
   assert.doesNotMatch(html, /d3\.min\.js|styles\.css|potato\.svg|app\.js\?/);
   assert.match(html, /srcset="[^\"]+640w, [^\"]+768w, [^\"]+1280w"/);
 }
 console.log(
-  `PASS: ${files.length} public files; Outros, Satiety Index and Home Veritas, licences and security/cache headers; no source atlases, tooling or QA files.`,
+  `PASS: ${files.length} public files; Outros and Satiety Index, licences and security/cache headers; no source atlases, tooling or QA files.`,
 );
