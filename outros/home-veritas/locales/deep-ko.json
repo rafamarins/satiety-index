@@ -800,6 +800,48 @@
       "title": "NHC · 처리 완료된 보험금 청구 내역 검색",
       "description": "주소를 검색해 처리가 끝난 자연재해 보험금 청구 내역을 확인하세요. 처리 중인 청구는 지도에 표시되지 않습니다.",
       "url": "https://www.naturalhazardsportal.govt.nz/map/"
+    },
+    {
+      "category": "재해 위험과 보험",
+      "title": "크라이스트처치 · 액상화 지도",
+      "description": "액상화 취약도와 2010~2011년 지진 관측 기록을 비교하세요.",
+      "url": "https://apps.canterburymaps.govt.nz/ChristchurchLiquefactionViewer/"
+    },
+    {
+      "category": "재해 위험과 보험",
+      "title": "오클랜드 시의회 · 산사태 지도 해설",
+      "description": "지역별 산사태 취약도를 읽는 방법을 익힌 후 GeoMaps에서 주변 경사면을 확인하세요.",
+      "url": "https://ourauckland.aucklandcouncil.govt.nz/news/2026/02/understanding-landslides/"
+    },
+    {
+      "category": "부동산 기록",
+      "title": "뉴질랜드 교통청 · 도로 교통 소음",
+      "description": "Open in Map Viewer에서 국도와 간선도로의 실외 소음 추정치를 확인하세요. 주로 2018~2020년 자료를 사용했습니다.",
+      "url": "https://www.arcgis.com/home/item.html?id=7fd0c57ebe274e579b05c27c66e2a4fa"
+    },
+    {
+      "category": "부동산 기록",
+      "title": "크라이스트처치 · 지역계획",
+      "description": "Property Search에서 해당 필지와 이웃 필지의 용도지역을 비교하고 계획도와 계획서에서 규정을 확인하세요.",
+      "url": "https://districtplan.ccc.govt.nz/"
+    },
+    {
+      "category": "부동산 기록",
+      "title": "크라이스트처치 · 자원 이용 허가",
+      "description": "주소와 날짜로 주변 개발 사업을 검색하세요. 신청 내역과 결정 내용을 모두 확인하세요.",
+      "url": "https://ccc.govt.nz/consents-and-licences/resource-consents/resource-consent-process/resource-consents-received-and-issued"
+    },
+    {
+      "category": "부동산 기록",
+      "title": "크라이스트처치 · 배수 도면",
+      "description": "공공 빗물 배수관을 확인하세요. 개인 배수관 도면은 유료로 신청할 수 있습니다.",
+      "url": "https://www.ccc.govt.nz/consents-and-licences/property-information-and-lims/drainage-plans-for-your-property"
+    },
+    {
+      "category": "부동산 기록",
+      "title": "오타고 광역의회 · SLUS 등록부",
+      "description": "HAIL에 해당하는 활동 기록이 있는 토지를 검색하세요. 등록부는 불완전하며 등재만으로 토양 오염이 확정되지는 않습니다.",
+      "url": "https://www.orc.govt.nz/environment/waste/contaminated-land"
     }
   ],
   "sourceLabels": {
@@ -843,6 +885,13 @@
     "Health NZ · asbestos": "Health NZ · 석면",
     "Auckland Council · GeoMaps": "오클랜드 시의회 · GeoMaps",
     "Find your local council’s hazard maps": "관할 지방의회의 재해 지도 찾기",
-    "NHC · search settled claims": "NHC · 처리 완료된 보험금 청구 내역 검색"
+    "NHC · search settled claims": "NHC · 처리 완료된 보험금 청구 내역 검색",
+    "Christchurch · liquefaction viewer": "크라이스트처치 · 액상화 지도",
+    "Auckland Council · landslide maps explained": "오클랜드 시의회 · 산사태 지도 해설",
+    "NZTA · road traffic noise": "뉴질랜드 교통청 · 도로 교통 소음",
+    "Christchurch · District Plan": "크라이스트처치 · 지역계획",
+    "Christchurch · resource consents": "크라이스트처치 · 자원 이용 허가",
+    "Christchurch · drainage plans": "크라이스트처치 · 배수 도면",
+    "Otago Regional Council · SLUS register": "오타고 광역의회 · SLUS 등록부"
   }
 }

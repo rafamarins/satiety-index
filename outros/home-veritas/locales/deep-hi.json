@@ -800,6 +800,48 @@
       "title": "NHC · निपटाए गए दावे खोजें",
       "description": "पते से खोजकर प्राकृतिक आपदाओं से जुड़े निपटाए गए दावे देखें। लंबित दावे नक्शे पर नहीं दिखते।",
       "url": "https://www.naturalhazardsportal.govt.nz/map/"
+    },
+    {
+      "category": "खतरे और बीमा",
+      "title": "क्राइस्टचर्च · मिट्टी के द्रवीकरण का नक्शा",
+      "description": "द्रवीकरण की आशंका की तुलना 2010 और 2011 के भूकंपों में दर्ज असर से करें।",
+      "url": "https://apps.canterburymaps.govt.nz/ChristchurchLiquefactionViewer/"
+    },
+    {
+      "category": "खतरे और बीमा",
+      "title": "ऑकलैंड काउंसिल · भूस्खलन के नक्शे समझें",
+      "description": "GeoMaps में ढलानें देखने से पहले समझें कि इलाके में भूस्खलन की संभावना कैसे पढ़ें।",
+      "url": "https://ourauckland.aucklandcouncil.govt.nz/news/2026/02/understanding-landslides/"
+    },
+    {
+      "category": "संपत्ति के रिकॉर्ड",
+      "title": "NZTA · सड़क यातायात का शोर",
+      "description": "राष्ट्रीय राजमार्गों और मुख्य सड़कों से बाहर होने वाले शोर के अनुमान के लिए Open in Map Viewer चुनें। ज़्यादातर आँकड़े 2018 से 2020 के हैं।",
+      "url": "https://www.arcgis.com/home/item.html?id=7fd0c57ebe274e579b05c27c66e2a4fa"
+    },
+    {
+      "category": "संपत्ति के रिकॉर्ड",
+      "title": "क्राइस्टचर्च · ज़िला योजना",
+      "description": "Property Search में दोनों पड़ोसी भूखंडों की ज़ोनिंग की तुलना करें। योजना और उसके नक्शों में नियमों की पुष्टि करें।",
+      "url": "https://districtplan.ccc.govt.nz/"
+    },
+    {
+      "category": "संपत्ति के रिकॉर्ड",
+      "title": "क्राइस्टचर्च · भूमि उपयोग की अनुमतियाँ",
+      "description": "पते और तारीख से आसपास की निर्माण योजनाएँ खोजें। आवेदन और फ़ैसले दोनों देखें।",
+      "url": "https://ccc.govt.nz/consents-and-licences/resource-consents/resource-consent-process/resource-consents-received-and-issued"
+    },
+    {
+      "category": "संपत्ति के रिकॉर्ड",
+      "title": "क्राइस्टचर्च · जल निकासी के नक्शे",
+      "description": "बारिश के पानी की सार्वजनिक पाइपलाइन देखें। शुल्क देकर निजी जल निकासी का नक्शा माँग सकते हैं।",
+      "url": "https://www.ccc.govt.nz/consents-and-licences/property-information-and-lims/drainage-plans-for-your-property"
+    },
+    {
+      "category": "संपत्ति के रिकॉर्ड",
+      "title": "ओटागो क्षेत्रीय काउंसिल · SLUS रजिस्टर",
+      "description": "HAIL वाली गतिविधियों के रिकॉर्ड खोजें। रजिस्टर अधूरा है और सिर्फ़ रिकॉर्ड मिलने से मिट्टी में प्रदूषण की पुष्टि नहीं होती।",
+      "url": "https://www.orc.govt.nz/environment/waste/contaminated-land"
     }
   ],
   "sourceLabels": {
@@ -843,6 +885,13 @@
     "Auckland Council · Flood Viewer": "Auckland Council · Flood Viewer बाढ़ मानचित्र",
     "Auckland Council · GeoMaps": "ऑकलैंड काउंसिल · GeoMaps",
     "Find your local council’s hazard maps": "अपनी स्थानीय काउंसिल के प्राकृतिक ख़तरों के नक्शे खोजें",
-    "NHC · search settled claims": "NHC · निपटाए गए दावे खोजें"
+    "NHC · search settled claims": "NHC · निपटाए गए दावे खोजें",
+    "Christchurch · liquefaction viewer": "क्राइस्टचर्च · मिट्टी के द्रवीकरण का नक्शा",
+    "Auckland Council · landslide maps explained": "ऑकलैंड काउंसिल · भूस्खलन के नक्शे समझें",
+    "NZTA · road traffic noise": "NZTA · सड़क यातायात का शोर",
+    "Christchurch · District Plan": "क्राइस्टचर्च · ज़िला योजना",
+    "Christchurch · resource consents": "क्राइस्टचर्च · भूमि उपयोग की अनुमतियाँ",
+    "Christchurch · drainage plans": "क्राइस्टचर्च · जल निकासी के नक्शे",
+    "Otago Regional Council · SLUS register": "ओटागो क्षेत्रीय काउंसिल · SLUS रजिस्टर"
   }
 }

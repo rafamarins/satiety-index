@@ -800,6 +800,48 @@
       "title": "NHC · 查询已结案的理赔记录",
       "description": "按地址查询已结案的自然灾害理赔记录。地图上不会显示尚未结案的理赔。",
       "url": "https://www.naturalhazardsportal.govt.nz/map/"
+    },
+    {
+      "category": "灾害与保险",
+      "title": "基督城 · 土壤液化地图",
+      "description": "将液化易发程度与 2010 至 2011 年地震时的实地记录作比较。",
+      "url": "https://apps.canterburymaps.govt.nz/ChristchurchLiquefactionViewer/"
+    },
+    {
+      "category": "灾害与保险",
+      "title": "奥克兰市议会 · 滑坡地图解读",
+      "description": "先了解如何解读区域滑坡易发性，再用 GeoMaps 查看周边坡地。",
+      "url": "https://ourauckland.aucklandcouncil.govt.nz/news/2026/02/understanding-landslides/"
+    },
+    {
+      "category": "房产记录",
+      "title": "新西兰交通局 · 道路交通噪声",
+      "description": "选择 Open in Map Viewer 查看国道和城市干道的室外噪声估算值。数据主要来自 2018 至 2020 年。",
+      "url": "https://www.arcgis.com/home/item.html?id=7fd0c57ebe274e579b05c27c66e2a4fa"
+    },
+    {
+      "category": "房产记录",
+      "title": "基督城 · 地区规划",
+      "description": "使用 Property Search 对比房产和邻地的土地分区，再查阅规划图和规划文本确认规定。",
+      "url": "https://districtplan.ccc.govt.nz/"
+    },
+    {
+      "category": "房产记录",
+      "title": "基督城 · 资源许可",
+      "description": "按地址和日期查询周边开发项目，查看申请及审批结果。",
+      "url": "https://ccc.govt.nz/consents-and-licences/resource-consents/resource-consent-process/resource-consents-received-and-issued"
+    },
+    {
+      "category": "房产记录",
+      "title": "基督城 · 排水管线图",
+      "description": "查看公共雨水管线。私人排水管线图需付费申请。",
+      "url": "https://www.ccc.govt.nz/consents-and-licences/property-information-and-lims/drainage-plans-for-your-property"
+    },
+    {
+      "category": "房产记录",
+      "title": "奥塔哥区域议会 · SLUS 登记册",
+      "description": "查询有 HAIL 所列活动记录的地块。登记资料并不完整，单凭一条记录无法确认土壤受到污染。",
+      "url": "https://www.orc.govt.nz/environment/waste/contaminated-land"
     }
   ],
   "sourceLabels": {
@@ -843,6 +885,13 @@
     "Auckland Council · Flood Viewer": "奥克兰市议会 · 洪水地图",
     "Auckland Council · GeoMaps": "奥克兰议会 · GeoMaps",
     "Find your local council’s hazard maps": "查找当地议会的自然灾害地图",
-    "NHC · search settled claims": "NHC · 查询已结案的理赔记录"
+    "NHC · search settled claims": "NHC · 查询已结案的理赔记录",
+    "Christchurch · liquefaction viewer": "基督城 · 土壤液化地图",
+    "Auckland Council · landslide maps explained": "奥克兰市议会 · 滑坡地图解读",
+    "NZTA · road traffic noise": "新西兰交通局 · 道路交通噪声",
+    "Christchurch · District Plan": "基督城 · 地区规划",
+    "Christchurch · resource consents": "基督城 · 资源许可",
+    "Christchurch · drainage plans": "基督城 · 排水管线图",
+    "Otago Regional Council · SLUS register": "奥塔哥区域议会 · SLUS 登记册"
   }
 }

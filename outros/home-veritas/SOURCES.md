@@ -1,8 +1,19 @@
 # Home Veritas — content and source registry
 
-5 stages, 17 topics, 51 short answers and 82 deeper answers. Source URLs are retained in each localized edition.
+5 stages, 17 topics, 58 short answers and 82 deeper answers. Source URLs are retained in each localized edition.
 
 Existing detailed guidance was reviewed on 25 October 2026, with subsequent additions on 26 October. The agents and sale-process additions were checked against Settled and REA on 26 October 2026; this does not re-certify every inherited answer. See qa/2026-10-26-agents-sales.md for applicability and limitations.
+
+## Local property checks
+
+Reviewed 12 December 2026. [metadata.nz](https://www.metadata.nz/) helped locate datasets. The guide links to the publishers and their public viewers. Always check the layer date, legend and area covered. A result is a lead to investigate. A search with no match only describes the records searched. If coverage is missing or unclear, ask the council what it holds for the address.
+
+- [NZTA road traffic noise](https://www.arcgis.com/home/item.html?id=7fd0c57ebe274e579b05c27c66e2a4fa) models outdoor averages near state highways and arterial roads. Inputs are mostly from 2018–20 and may be out of date.
+- Compare the [Christchurch District Plan](https://districtplan.ccc.govt.nz/) with [resource consent applications and decisions](https://ccc.govt.nz/consents-and-licences/resource-consents/resource-consent-process/resource-consents-received-and-issued) for neighbouring addresses. Check dates and ask a planner which rules apply.
+- [Christchurch drainage plans](https://www.ccc.govt.nz/consents-and-licences/property-information-and-lims/drainage-plans-for-your-property) cover the public network map, private plan requests and building near drains.
+- [Otago Regional Council’s SLUS register](https://www.orc.govt.nz/environment/waste/contaminated-land) records known uses on the Hazardous Activities and Industries List. Confirm site history and any soil testing separately.
+- The [Christchurch liquefaction viewer](https://apps.canterburymaps.govt.nz/ChristchurchLiquefactionViewer/) separates vulnerability from observations in past earthquakes.
+- [Auckland Council explains landslide susceptibility](https://ourauckland.aucklandcouncil.govt.nz/news/2026/02/understanding-landslides/) for the regional layers on [GeoMaps](https://geomapspublic.aucklandcouncil.govt.nz/viewer/index.html). For other areas, [find local hazard maps](https://www.naturalhazardsportal.govt.nz/natural-hazard-risk/natural-hazards-in-your-area/).
 
 ## decide
 

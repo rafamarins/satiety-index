@@ -208,3 +208,34 @@ test('Agents and sale processes are discoverable with their protections in every
   assert(cardVisual('agents/roles',code));assert(cardVisual('sales/process',code));
  }
 });
+
+test('Local checks link to the right publishers in the card and searchable library in every language',async()=>{
+  const checks=[
+    ['neighbourhood/noise','traffic noise',['nzta-noise']],
+    ['neighbourhood/zoning','neighbour development',['christchurch-plan','christchurch-consents']],
+    ['records/stormwater','stormwater pipes',['christchurch-drainage']],
+    ['records/hail','contaminated land HAIL',['otago-slus']],
+    ['insurance/liquefaction','liquefaction',['regional-hazards','christchurch-liquefaction']],
+    ['insurance/landslides','landslides',['auckland-geomaps','regional-hazards','auckland-landslides']],
+  ];
+  for(const code of ['en','pt-BR','es','zh-Hans','hi','ko']){
+    const load=async prefix=>code==='en'?null:JSON.parse(await readFile(`locales/${prefix}${code}.json`,'utf8'));
+    const local=localizedContent(topics,areas,await load(''));
+    const library=localizedReference({chapters},{resources},await load('deep-'));
+    for(const [route,query,ids] of checks){
+      const {topic,card}=resolveRoute('#/'+route);
+      const translated=local.topics.find(t=>t.id===topic.id);
+      const entry=translated.cards.find(c=>c.id===card.id);
+      const links=translated.sourceLinks.filter(link=>entry.sourceIds.includes(link.id));
+      assert.deepEqual(links.map(link=>link.id),ids,`${code}/${route}`);
+      assert(searchScore(query,JSON.stringify(card))>0,query);
+      assert(searchScore(entry.label,JSON.stringify(translated))>0,entry.label);
+      if(code!=='en')assert.notEqual(entry.gotcha,card.gotcha);
+      for(const {url,label} of links){
+        const resource=library.resources.find(r=>r.url===url);
+        assert.equal(resource?.title,label,`${code}/${url}`);
+        if(code!=='en')assert.notEqual(resource.description,resources.find(r=>r.url===url).description);
+      }
+    }
+  }
+});

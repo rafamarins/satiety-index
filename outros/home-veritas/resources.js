@@ -1,3 +1,4 @@
+import {roadNoise, districtPlan, resourceConsents, drainage, otagoSLUS, liquefaction, landslides} from './local-checks.js';
 import {aucklandFlood, geoMaps, regionalHazards, settledClaims} from './hazard-maps.js';
 import {additionalResources} from './agents-sales-reference.js';
 export const resources = [
@@ -20,11 +21,25 @@ export const resources = [
 
 resources.push(...additionalResources);
 
-resources.push(...[
+function addResources(category, entries) {
+  resources.push(...entries.map(([{label, url}, description]) => ({
+    category, title: label, url, description,
+  })));
+}
+
+addResources('HAZARDS & INSURANCE', [
   [aucklandFlood, 'Enter an Auckland address to see flood plains, flood-prone areas and overland flow paths.'],
   [geoMaps, 'Explore Auckland’s flood layers under Environment → Catchments and Hydrology.'],
   [regionalHazards, 'Choose your region to find council hazard maps.'],
   [settledClaims, 'Look up settled natural hazard claims by address. Open claims do not appear on the map.'],
-].map(([link, description]) => ({
-  category: 'HAZARDS & INSURANCE', title: link.label, url: link.url, description,
-})));
+  [liquefaction, 'Compare liquefaction vulnerability with observations from the 2010–11 earthquakes.'],
+  [landslides, 'Learn how to interpret regional landslide susceptibility before checking the slopes in GeoMaps.'],
+]);
+
+addResources('THE PROPERTY RECORDS', [
+  [roadNoise, 'Use Open in Map Viewer for modelled outdoor noise from state highways and arterial roads. Most inputs date from 2018–20.'],
+  [districtPlan, 'Use Property Search to compare zoning on your lot and the neighbouring section. Confirm the rules on the planning maps and in the plan.'],
+  [resourceConsents, 'Check nearby development by address and date. Look for decisions as well as applications.'],
+  [drainage, 'Trace public stormwater pipes and request a private drainage plan. A fee applies for private plans.'],
+  [otagoSLUS, 'Search Otago’s Selected Land Use Sites for HAIL activities. The register is incomplete and a listing alone cannot confirm soil contamination.'],
+]);

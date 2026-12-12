@@ -275,6 +275,28 @@
             "Comprueba que la zona tenga los servicios que necesitas"
           ],
           "gotcha": "La vista o la parcela vacía de al lado pueden cambiar."
+        },
+        "noise": {
+          "label": "Ruido del tráfico",
+          "title": "¿Se oye el tráfico desde el dormitorio?",
+          "body": "En la página de NZTA, elige Open in Map Viewer y busca la calle. Las franjas estiman el ruido medio exterior durante 24 horas debido al tráfico de las carreteras nacionales y las vías principales.",
+          "checks": [
+            "Comprueba qué vías cubre el mapa",
+            "Vuelve en hora punta y de noche",
+            "Escucha desde el dormitorio con las ventanas abiertas y cerradas"
+          ],
+          "gotcha": "El modelo usa sobre todo datos de 2018 a 2020. Aunque no haya marcas en el mapa, hoy puede haber ruido en el dormitorio."
+        },
+        "zoning": {
+          "label": "Zonificación",
+          "title": "¿Qué podrían construir al lado?",
+          "body": "Busca ambas direcciones en el plan urbanístico local. En Christchurch, empieza por Property Search y consulta los mapas y las normas vigentes.",
+          "checks": [
+            "Compara las zonas y las restricciones adicionales de las capas del mapa",
+            "Pregunta al ayuntamiento por las alturas, las distancias a los linderos y la sombra",
+            "Busca las solicitudes de permiso de uso del suelo (resource consent) y las resoluciones por la dirección vecina"
+          ],
+          "gotcha": "La zonificación indica lo que podría permitirse. Una solicitud es solo una propuesta. Incluso una obra aprobada podría no realizarse nunca."
         }
       }
     },
@@ -439,6 +461,28 @@
             "Confirma los permisos para tus planes"
           ],
           "gotcha": "Una aprobación de obra no anula una restricción del título."
+        },
+        "stormwater": {
+          "label": "Aguas pluviales",
+          "title": "¿Pasa una tubería bajo el garaje?",
+          "body": "Busca el inmueble en el mapa de drenaje municipal. En Christchurch, usa la leyenda Storm water para localizar las tuberías públicas cerca de la casa o de una futura ampliación.",
+          "checks": [
+            "Pide también el plano del drenaje privado",
+            "Pregunta quién mantiene la tubería y necesita acceso",
+            "Antes de diseñar la obra, confirma con el ayuntamiento el trazado y las distancias mínimas"
+          ],
+          "gotcha": "El mapa público puede omitir desagües privados. Una línea en el mapa por sí sola no confirma la ubicación exacta de la tubería."
+        },
+        "hail": {
+          "label": "Suelo contaminado",
+          "title": "¿Para qué se usaba el terreno?",
+          "body": "La lista HAIL recoge actividades e industrias que podrían haber contaminado el suelo. En Otago, abre el mapa del registro SLUS, fija el radio de búsqueda e introduce la dirección.",
+          "checks": [
+            "Comprueba si el resultado corresponde a la parcela o a otra cercana",
+            "Indica el número HAIL al pedir informes",
+            "En otras regiones, pide al consejo regional el historial de usos del terreno"
+          ],
+          "gotcha": "Una entrada por sí sola no confirma la contaminación. El registro está incompleto, así que una búsqueda sin resultados tampoco la descarta. Revisa también el expediente municipal."
         }
       }
     },
@@ -480,6 +524,28 @@
             "Pregunta al abogado por la cesión"
           ],
           "gotcha": "Una reclamación resuelta no demuestra que se hayan terminado todas las reparaciones."
+        },
+        "liquefaction": {
+          "label": "Licuefacción",
+          "title": "¿Podría perder resistencia el suelo?",
+          "body": "Durante un terremoto, el suelo saturado de agua puede perder resistencia temporalmente. En Christchurch, busca la dirección en Vulnerability Map y compara con lo ocurrido en 2010 y 2011 en Earthquake Maps.",
+          "checks": [
+            "Revisa la leyenda y la extensión del estudio",
+            "Pide informes del suelo y registros de reparaciones de los cimientos",
+            "Consulta las dudas con un especialista en ingeniería geotécnica"
+          ],
+          "gotcha": "Los daños futuros pueden ser distintos de los anteriores. Si no se evaluó la zona, se desconoce el riesgo."
+        },
+        "landslides": {
+          "label": "Deslizamientos",
+          "title": "¿Qué hay en la ladera por encima de la casa?",
+          "body": "Consulta los mapas locales de deslizamientos por encima y por debajo de la vivienda y del acceso de vehículos. En GeoMaps de Auckland, busca la susceptibilidad a deslizamientos superficiales y de gran escala.",
+          "checks": [
+            "Comprueba la fecha, la leyenda y la cobertura de la capa",
+            "Pregunta por deslizamientos previos, drenaje y reparaciones de muros de contención",
+            "Antes de comprometerte, aclara las dudas con un especialista en ingeniería geotécnica"
+          ],
+          "gotcha": "El sombreado indica dónde son más probables los deslizamientos. No predice cuándo ocurrirán. Si la cobertura no está clara, pregunta al ayuntamiento."
         }
       }
     },
@@ -783,6 +849,13 @@
     "Auckland Council · Flood Viewer": "Ayuntamiento de Auckland · mapa de inundaciones",
     "Auckland Council · GeoMaps": "Ayuntamiento de Auckland · GeoMaps",
     "Find your local council’s hazard maps": "Encuentra los mapas de riesgos naturales de tu ayuntamiento",
-    "NHC · search settled claims": "NHC · buscar reclamaciones resueltas"
+    "NHC · search settled claims": "NHC · buscar reclamaciones resueltas",
+    "Christchurch · liquefaction viewer": "Christchurch · visor de licuefacción",
+    "Auckland Council · landslide maps explained": "Ayuntamiento de Auckland · mapas de deslizamientos",
+    "NZTA · road traffic noise": "NZTA · ruido del tráfico",
+    "Christchurch · District Plan": "Christchurch · plan urbanístico",
+    "Christchurch · resource consents": "Christchurch · permisos de uso del suelo",
+    "Christchurch · drainage plans": "Christchurch · planos de drenaje",
+    "Otago Regional Council · SLUS register": "Consejo Regional de Otago · registro SLUS"
   }
 }

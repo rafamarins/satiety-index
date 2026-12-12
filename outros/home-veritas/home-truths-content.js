@@ -1,3 +1,4 @@
+import {roadNoise, districtPlan, resourceConsents, drainage, otagoSLUS, liquefaction, landslides} from './local-checks.js';
 import {aucklandFlood, geoMaps, regionalHazards, settledClaims} from './hazard-maps.js';
 import {additionalTopics} from './agents-sales-content.js';
 // Short visual layer; chapterIds connect to the existing detailed guide and FAQs.
@@ -95,7 +96,15 @@ export const topics = [
       card('travel', 'Getting around', 'Try your everyday trip.', 'Walk, drive or take public transport at the time you would actually use it. Check the whole trip, not just a map.', ['Travel at your usual time', 'Check door to door', 'Try a backup route'], 'A quiet Sunday visit can hide a difficult weekday commute.'),
       card('times', 'Day & night', 'Come back at another time.', 'Notice sun, traffic, noise and activity around the home. Think about the season as well as the time of day.', ['Visit morning and evening', 'Notice nearby noise', 'Check likely winter sunlight'], 'A bright open home does not show you every season.'),
       card('local', 'Local checks', 'Look beyond the boundary.', 'Before a viewing, look up the address in Auckland’s Flood Viewer or your local council’s hazard map. Check the house, driveway and road. In GeoMaps, open Environment → Catchments and Hydrology → Overland Flow Paths.', ['Ask if water has crossed the driveway or reached the garage', 'Check nearby development and planning', 'Confirm the local services you need'], 'A view or empty neighbouring section may change.', [aucklandFlood.id, geoMaps.id, regionalHazards.id]),
-    ], sourceLinks: [aucklandFlood, geoMaps, regionalHazards, links.neighbourhood, links.hazards], bridge: 'Next, match the home and ownership type to your needs.',
+      card('noise', 'Traffic noise', 'Can you hear the road from bed?',
+        'On NZTA’s page, choose Open in Map Viewer and find the street. The contours estimate average outdoor noise over 24 hours from state highways and arterial roads.',
+        ['Check which roads the map covers', 'Return at rush hour and after dark', 'Listen in the bedroom with windows open and closed'],
+        'The model mostly uses 2018–20 data. A bedroom can still be noisy today even where the map shows no contour.', [roadNoise.id]),
+      card('zoning', 'Zoning', 'What can my neighbour build?',
+        'Look up both addresses in the local district plan. In Christchurch, start with Property Search, then check the planning maps and current rules.',
+        ['Compare zones and any extra rules shown as overlays', 'Ask a council planner about height, setbacks and shade', 'Search the neighbour’s address for resource consent applications and decisions'],
+        'Zoning shows what might be allowed. An application is only a proposal. Even approved development may never be built.', [districtPlan.id, resourceConsents.id]),
+    ], sourceLinks: [aucklandFlood, geoMaps, regionalHazards, links.neighbourhood, links.hazards, roadNoise, districtPlan, resourceConsents], bridge: 'Next, match the home and ownership type to your needs.',
   },
   {
     id: 'homes', stage: 'find', label: 'Home & ownership types', headline: 'What would\nyou actually own?',
@@ -131,7 +140,15 @@ export const topics = [
       card('council', 'Council records', 'What does the council know?', 'A LIM is a report of council-held property information. Ask for it and the property file; review hazards, plans and approvals with your lawyer.', ['Request the relevant records', 'Review recorded issues', 'Compare plans with the home'], 'A LIM is not a physical inspection of the building.'),
       card('alterations', 'Past alterations', 'Do the changes add up?', 'Ask for consent and completion records for alterations. Get advice on missing paperwork and whether other permissions were needed.', ['Ask what was changed', 'Find approvals and sign-off', 'Investigate missing records'], 'Building consent, a code compliance certificate (CCC) and a certificate of acceptance are different documents.'),
       card('rights', 'Rights & access', 'Can you use it as planned?', 'Ask your lawyer to explain easements, covenants and shared responsibilities. Confirm services and access, especially for unusual or rural properties.', ['Check access and services', 'Ask about title restrictions', 'Confirm permissions for your plans'], 'A building approval does not override a restriction on the title.'),
-    ], sourceLinks: [links.council, links.titles, links.consents, links.buildingAct], bridge: 'Now confirm the property can get the cover you need.',
+      card('stormwater', 'Stormwater pipes', 'Is there a pipe under the garage?',
+        'Find the property on the council drainage map. In Christchurch, use the Storm water key to trace public pipes near buildings or a planned extension.',
+        ['Request a private drainage plan too', 'Ask who maintains the pipe and needs access', 'Confirm the route and building clearances with the council before designing work'],
+        'Private drains may be missing from the public map. A mapped line alone cannot confirm the exact pipe location.', [drainage.id]),
+      card('hail', 'Contaminated land', 'What was the land used for?',
+        'The Hazardous Activities and Industries List (HAIL) flags uses that may have contaminated soil. In Otago, open the SLUS register map, set a search distance and enter the address.',
+        ['Check whether a result covers this lot or a nearby site', 'Quote the HAIL number when asking for reports', 'Elsewhere, ask your regional council for land use records'],
+        'A listing flags possible contamination. The register is incomplete, so even if nothing shows up, check the property file for past uses.', [otagoSLUS.id]),
+    ], sourceLinks: [links.council, links.titles, links.consents, links.buildingAct, drainage, otagoSLUS], bridge: 'Now confirm the property can get the cover you need.',
   },
   {
     id: 'insurance', stage: 'find', label: 'Hazards & insurance', headline: 'Check the risk.\nConfirm the cover.',
@@ -140,7 +157,15 @@ export const topics = [
       card('hazards', 'The land', 'What could affect this site?', 'An overland flow path shows where rainwater is likely to run downhill. Water can spread beyond the line. In Auckland’s Flood Viewer, check the flood plains and places where water may pool around the home.', ['Check local maps for slips, coastal and earthquake hazards too', 'Ask about past damage', 'Seek specialist advice where needed'], 'An address with no mapped flooding can still flood. Check the LIM and ask about past flooding.', [aucklandFlood.id, geoMaps.id, regionalHazards.id, settledClaims.id]),
       card('cover', 'The policy', 'Can you insure this home?', 'Ask an insurer about cover, exclusions, excesses and rebuild estimates. Confirm any lender requirements before committing unconditionally or bidding.', ['Request an address-specific quote', 'Check exclusions and excesses', 'Confirm lender requirements'], 'The seller’s insurance is not proof that you can get the same cover.'),
       card('claims', 'Previous claims', 'Follow the claim and the repair.', 'Search the address on the NHC claims map for settled natural hazard claims. Ask the seller what was damaged and for evidence of repairs. Have your lawyer check any unresolved claims and whether they can transfer to you.', ['Request claim information', 'Check repair evidence', 'Ask your lawyer about transfer'], 'A settled claim does not prove all repairs were completed.', [settledClaims.id]),
-    ], sourceLinks: [aucklandFlood, geoMaps, regionalHazards, settledClaims, links.hazards, links.claims, links.approval], bridge: 'With checks underway, understand how this particular sale works.',
+      card('liquefaction', 'Liquefaction', 'Could the ground lose strength?',
+        'Earthquake shaking can temporarily weaken waterlogged soil. In Christchurch, search the address on the Vulnerability Map. Use Earthquake Maps to compare what happened in 2010–11.',
+        ['Read the legend and check the extent of the study', 'Ask for soil reports and foundation repair records', 'Discuss unclear findings with a geotechnical engineer'],
+        'Past damage can differ from future damage. If the area was not assessed, the risk is unknown.', [regionalHazards.id, liquefaction.id]),
+      card('landslides', 'Landslides', 'What about the slope above you?',
+        'Check local landslide maps uphill and downhill from the house and driveway. In Auckland GeoMaps, look for both shallow and large-scale landslide susceptibility.',
+        ['Check the layer date, legend and coverage', 'Ask about past slips, drainage and retaining wall repairs', 'Take concerns to a geotechnical engineer before committing'],
+        'Shading shows where slips may be more likely. It cannot predict when a slope will move. If coverage is unclear, ask the council.', [geoMaps.id, regionalHazards.id, landslides.id]),
+    ], sourceLinks: [aucklandFlood, geoMaps, regionalHazards, settledClaims, links.hazards, links.claims, links.approval, liquefaction, landslides], bridge: 'With checks underway, understand how this particular sale works.',
   },
   {
     id: 'offer', stage: 'buy', label: 'Offers & contracts', headline: 'Before you sign.\nBefore you bid.',

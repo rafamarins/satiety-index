@@ -800,6 +800,48 @@
       "title": "NHC · consultar sinistros encerrados",
       "description": "Pesquise pelo endereço para ver sinistros por eventos naturais já encerrados. Sinistros em aberto não aparecem no mapa.",
       "url": "https://www.naturalhazardsportal.govt.nz/map/"
+    },
+    {
+      "category": "RISCOS E SEGURO",
+      "title": "Christchurch · mapa de liquefação",
+      "description": "Compare a vulnerabilidade à liquefação com as observações dos terremotos de 2010 e 2011.",
+      "url": "https://apps.canterburymaps.govt.nz/ChristchurchLiquefactionViewer/"
+    },
+    {
+      "category": "RISCOS E SEGURO",
+      "title": "Prefeitura de Auckland · mapas de deslizamentos",
+      "description": "Veja como interpretar a suscetibilidade regional a deslizamentos antes de consultar as encostas no GeoMaps.",
+      "url": "https://ourauckland.aucklandcouncil.govt.nz/news/2026/02/understanding-landslides/"
+    },
+    {
+      "category": "DOCUMENTOS DO IMÓVEL",
+      "title": "NZTA · ruído do trânsito",
+      "description": "Escolha Open in Map Viewer para ver estimativas de ruído externo de rodovias nacionais e vias arteriais. A maioria dos dados é de 2018 a 2020.",
+      "url": "https://www.arcgis.com/home/item.html?id=7fd0c57ebe274e579b05c27c66e2a4fa"
+    },
+    {
+      "category": "DOCUMENTOS DO IMÓVEL",
+      "title": "Christchurch · plano urbanístico",
+      "description": "Use Property Search para comparar o zoneamento do terreno com o do vizinho. Confirme as regras nos mapas e no plano.",
+      "url": "https://districtplan.ccc.govt.nz/"
+    },
+    {
+      "category": "DOCUMENTOS DO IMÓVEL",
+      "title": "Christchurch · autorizações de uso do solo",
+      "description": "Pesquise obras próximas por endereço e data. Confira os pedidos e as decisões.",
+      "url": "https://ccc.govt.nz/consents-and-licences/resource-consents/resource-consent-process/resource-consents-received-and-issued"
+    },
+    {
+      "category": "DOCUMENTOS DO IMÓVEL",
+      "title": "Christchurch · plantas de drenagem",
+      "description": "Localize as tubulações públicas de águas pluviais. É possível solicitar a planta da drenagem privada mediante pagamento.",
+      "url": "https://www.ccc.govt.nz/consents-and-licences/property-information-and-lims/drainage-plans-for-your-property"
+    },
+    {
+      "category": "DOCUMENTOS DO IMÓVEL",
+      "title": "Conselho Regional de Otago · cadastro SLUS",
+      "description": "Consulte o cadastro de terrenos com atividades da lista HAIL. O cadastro é incompleto e um registro por si só não comprova contaminação do solo.",
+      "url": "https://www.orc.govt.nz/environment/waste/contaminated-land"
     }
   ],
   "sourceLabels": {
@@ -843,6 +885,13 @@
     "Auckland Council · Flood Viewer": "Prefeitura de Auckland · mapa de alagamentos",
     "Auckland Council · GeoMaps": "Prefeitura de Auckland · GeoMaps",
     "Find your local council’s hazard maps": "Encontre os mapas de riscos naturais da sua região",
-    "NHC · search settled claims": "NHC · consultar sinistros encerrados"
+    "NHC · search settled claims": "NHC · consultar sinistros encerrados",
+    "Christchurch · liquefaction viewer": "Christchurch · mapa de liquefação",
+    "Auckland Council · landslide maps explained": "Prefeitura de Auckland · mapas de deslizamentos",
+    "NZTA · road traffic noise": "NZTA · ruído do trânsito",
+    "Christchurch · District Plan": "Christchurch · plano urbanístico",
+    "Christchurch · resource consents": "Christchurch · autorizações de uso do solo",
+    "Christchurch · drainage plans": "Christchurch · plantas de drenagem",
+    "Otago Regional Council · SLUS register": "Conselho Regional de Otago · cadastro SLUS"
   }
 }
